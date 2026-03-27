@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+
+    <main class="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header__eyebrow">
+          <span class="dot"></span>
+          <span>Academic Planner</span>
+        </div>
+        <h1 class="header__title">Task<br /><em>Manager</em></h1>
+        <div class="header__stats">
+          <div class="stat">
+            <span class="stat__value" id="totalCount">0</span>
+            <span class="stat__label">Total</span>
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <span class="stat__value" id="doneCount">0</span>
+            <span class="stat__label">Done</span>
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <span class="stat__value" id="pendingCount">0</span>
+            <span class="stat__label">Pending</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Input Section -->
+      <section class="input-section">
+        <div class="input-group">
+          <input
+            type="text"
+            id="taskInput"
+            class="task-input"
+            placeholder="Add a new task…"
+            maxlength="120"
+            autocomplete="off"
+          />
+          <select id="categorySelect" class="category-select">
+            <option value="general">General</option>
+            <option value="assignment">Assignment</option>
+            <option value="exam">Exam</option>
+            <option value="project">Project</option>
+            <option value="reading">Reading</option>
+          </select>
+          <button id="addBtn" class="add-btn" aria-label="Add task">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>Add</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+        <button id="clearDoneBtn" class="clear-btn">Clear Done</button>
+      </div>
+
+      <!-- Task List -->
+      <section class="task-list-section">
+        <ul id="taskList" class="task-list" role="list"></ul>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-state__icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="6" width="32" height="36" rx="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 18h16M16 25h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="36" cy="36" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+              <path d="M33 36l2 2 4-4" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="empty-state__title">Nothing here yet</p>
+          <p class="empty-state__sub">Add your first task above to get started.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
